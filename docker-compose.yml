@@ -1,0 +1,28 @@
+# Local demo stack: API on http://localhost:8000, UI on http://localhost:5173.
+# Seeds a demo admin (admin@default.com / admin123) for local use only.
+services:
+  api:
+    build: ./deals_processor
+    ports:
+      - "8000:8000"
+    environment:
+      SEED_DEMO_ADMIN: "true"
+    volumes:
+      - deals-data:/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 10s
+      retries: 5
+
+  ui:
+    build:
+      context: ./deal-pipeline-ui
+      args:
+        VITE_API_URL: http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
+
+volumes:
+  deals-data:

@@ -6,6 +6,7 @@ exception handlers, and route registration.
 
 import logging
 import logging.config
+import os
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
@@ -17,6 +18,7 @@ from deals_processor.api import auth, deals, health, users, ic_memo
 from deals_processor.core.config import LogConfig, get_settings
 from deals_processor.core.database import get_database_instance
 from deals_processor.core.exceptions import DealsProcessorException
+from deals_processor.seed import init_default_admin
 # Import all models to ensure they're registered with SQLAlchemy Base before init_db()
 from deals_processor.models.user import UserModel  # noqa: F401
 from deals_processor.models.deal import DealModel, ActivityModel  # noqa: F401
@@ -172,12 +174,13 @@ def add_events(app: FastAPI) -> None:
             db_instance.init_db()
             logger.info("Database initialized successfully")
             
-            # Initialize default admin user
-            db = db_instance.get_session()
-            try:
-                init_default_admin(db)
-            finally:
-                db.close()
+            # Seed the demo admin account (local development only)
+            if os.getenv("SEED_DEMO_ADMIN", "true").lower() != "false":
+                db = db_instance.get_session()
+                try:
+                    init_default_admin(db)
+                finally:
+                    db.close()
                 
         except Exception as e:
             logger.error(f"Failed to initialize database: {e}")

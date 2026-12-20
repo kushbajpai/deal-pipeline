@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { dealsAPI } from "../../api/deals.api";
-import type { ICMemo } from "../../types";
+import type { ICMemo, ICMemoVersion } from "../../types";
 import "../../styles/ICMemo.css";
 
 interface ICMemoEditorProps {
@@ -9,7 +9,7 @@ interface ICMemoEditorProps {
   onActivityClick?: () => void;
 }
 
-export const ICMemoEditor: React.FC<ICMemoEditorProps> = ({ dealId, onSave, onActivityClick }) => {
+export const ICMemoEditor: React.FC<ICMemoEditorProps> = ({ dealId, onSave }) => {
   const [memo, setMemo] = useState<ICMemo | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -56,7 +56,7 @@ export const ICMemoEditor: React.FC<ICMemoEditorProps> = ({ dealId, onSave, onAc
     try {
       const response = await dealsAPI.getICMemo(dealId);
       setMemo(response);
-    } catch (error) {
+    } catch {
       console.log("No existing memo for this deal yet");
     }
   };
@@ -195,9 +195,9 @@ interface VersionHistoryProps {
   currentVersion: number;
 }
 
-const VersionHistory: React.FC<VersionHistoryProps> = ({ dealId, currentVersion }) => {
-  const [versions, setVersions] = useState<any[]>([]);
-  const [selectedVersion, setSelectedVersion] = useState<any | null>(null);
+const VersionHistory: React.FC<VersionHistoryProps> = ({ dealId }) => {
+  const [versions, setVersions] = useState<ICMemoVersion[]>([]);
+  const [selectedVersion, setSelectedVersion] = useState<ICMemoVersion | null>(null);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -286,8 +286,8 @@ const VersionHistory: React.FC<VersionHistoryProps> = ({ dealId, currentVersion 
               <div key={key} className="memo-section-view">
                 <h4>{label}</h4>
                 <div className="memo-section-content">
-                  {selectedVersion[key] ? (
-                    <p>{selectedVersion[key]}</p>
+                  {selectedVersion[key as keyof ICMemoVersion] ? (
+                    <p>{selectedVersion[key as keyof ICMemoVersion]}</p>
                   ) : (
                     <p className="empty-section">No content</p>
                   )}

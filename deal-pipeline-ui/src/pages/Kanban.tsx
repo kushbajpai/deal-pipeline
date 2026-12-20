@@ -4,6 +4,7 @@ import {
   DndContext,
   closestCorners,
   type DragEndEvent,
+  type DragStartEvent,
   DragOverlay,
 } from '@dnd-kit/core';
 import {
@@ -105,7 +106,7 @@ export default function Kanban() {
     }
   };
 
-  const handleDragStart = (event: any) => {
+  const handleDragStart = (event: DragStartEvent) => {
     setActiveId(event.active.id as number);
   };
 

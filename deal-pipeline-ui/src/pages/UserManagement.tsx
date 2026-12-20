@@ -140,7 +140,7 @@ export default function UserManagement() {
             <select
               id="role-filter"
               value={roleFilter}
-              onChange={(e) => setRoleFilter(e.target.value as any)}
+              onChange={(e) => setRoleFilter(e.target.value as typeof roleFilter)}
               className="filter-select"
             >
               <option value="all">All Roles</option>
@@ -155,7 +155,7 @@ export default function UserManagement() {
             <select
               id="status-filter"
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value as any)}
+              onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}
               className="filter-select"
             >
               <option value="all">All Status</option>

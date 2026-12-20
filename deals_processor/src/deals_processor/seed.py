@@ -1,4 +1,7 @@
-"""Initialize default data for the application on startup."""
+"""Seed a demo admin account on startup, for local development only.
+
+Set SEED_DEMO_ADMIN=false to turn it off.
+"""
 
 import logging
 from sqlalchemy.orm import Session
