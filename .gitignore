@@ -1,0 +1,17 @@
+# Local databases, logs and coverage output
+*.db
+*.log
+.coverage
+coverage.json
+htmlcov/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+dist/
