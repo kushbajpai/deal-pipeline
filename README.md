@@ -1,6 +1,6 @@
 # Deal Pipeline
 
-![ci](https://github.com/kushbajpai/deals_pipeline_project/actions/workflows/ci.yml/badge.svg) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-SQLAlchemy%202-009688) ![React](https://img.shields.io/badge/React%2019-TypeScript-3178C6) ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
+![ci](https://github.com/kushbajpai/deal-pipeline/actions/workflows/ci.yml/badge.svg) ![Python](https://img.shields.io/badge/Python-3.12-blue) ![FastAPI](https://img.shields.io/badge/FastAPI-SQLAlchemy%202-009688) ![React](https://img.shields.io/badge/React%2019-TypeScript-3178C6) ![License: MIT](https://img.shields.io/badge/License-MIT-blue)
 
 A full-stack deal-flow tool for a venture or private-equity team. Deals move across a Kanban pipeline from **Sourced** to **Invested** or **Passed**. Each deal carries an **Investment Committee (IC) memo** with full version history, and every stage change is written to an audit log with the user's role. Admins manage the team's roles.
 
