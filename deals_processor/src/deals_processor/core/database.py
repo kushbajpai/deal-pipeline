@@ -1,6 +1,7 @@
 """Database configuration and management using OOP principles."""
 
 import logging
+import os
 from typing import Generator
 
 from sqlalchemy import create_engine, event
@@ -19,12 +20,14 @@ class DatabaseConfig:
     Follows Single Responsibility Principle.
     """
 
-    def __init__(self, database_url: str = "sqlite:///./deals_processor.db") -> None:
+    def __init__(self, database_url: str | None = None) -> None:
         """Initialize database configuration.
         
         Args:
-            database_url: SQLite database URL. Defaults to local file.
+            database_url: SQLite database URL. Defaults to the DATABASE_URL
+                environment variable, then to a local file.
         """
+        database_url = database_url or os.getenv("DATABASE_URL", "sqlite:///./deals_processor.db")
         self.database_url = database_url
         self.engine = self._create_engine()
         self.session_factory = sessionmaker(

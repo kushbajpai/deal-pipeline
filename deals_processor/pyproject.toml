@@ -31,7 +31,7 @@ classifiers = [
 dependencies = [
     "fastapi>=0.104.0",
     "uvicorn[standard]>=0.24.0",
-    "pydantic>=2.0.0",
+    "pydantic[email]>=2.0.0",
     "pydantic-settings>=2.0.0",
     "python-dotenv>=1.0.0",
     "sqlalchemy>=2.0.0",
@@ -155,7 +155,7 @@ asyncio_mode = "auto"
 addopts = [
     "--strict-markers",
     "--cov=src/deals_processor",
-    "--cov-report=term-color",
+    "--cov-report=term-missing",
     "--cov-report=html",
     "--cov-report=json",
     "--cov-branch",
